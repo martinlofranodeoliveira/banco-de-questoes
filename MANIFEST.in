@@ -1,0 +1,8 @@
+include LICENSE THIRD_PARTY_NOTICES.md README.md CONTRACT.md CHANGELOG.md CONTRIBUTING.md SECURITY.md
+recursive-include examples *.json *.png
+recursive-include tests *.py *.json
+recursive-include scripts *.py *.php *.json *.md
+recursive-include docs *.md
+prune local
+prune .venv
+global-exclude __pycache__ *.py[cod]

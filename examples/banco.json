@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "title": "Informática e lógica — exemplo fictício",
+  "questions": [
+    {
+      "id": "logic-single",
+      "type": "single_choice",
+      "category": [
+        "Exemplo fictício",
+        "Lógica & informática"
+      ],
+      "name": "Comparação de números",
+      "text": "Qual expressão é verdadeira?\nOs símbolos < e > devem permanecer como texto.",
+      "points": "1",
+      "penalty": "0.3333333",
+      "tags": [
+        "demonstração",
+        "revisar"
+      ],
+      "feedback": "Conteúdo fictício para testar o fluxo; adapte antes de aplicar.",
+      "answers": [
+        {
+          "text": "5 > 3",
+          "fraction": "100",
+          "feedback": "Cinco é maior que três."
+        },
+        {
+          "text": "5 < 3",
+          "fraction": "0",
+          "feedback": "Confira a direção do símbolo."
+        },
+        {
+          "text": "5 = 3",
+          "fraction": "0",
+          "feedback": ""
+        }
+      ]
+    },
+    {
+      "id": "rgb-multiple",
+      "type": "multiple_choice",
+      "category": [
+        "Exemplo fictício",
+        "Lógica & informática"
+      ],
+      "name": "Canais RGB",
+      "text": "Selecione todas as cores dos canais RGB.",
+      "points": "1",
+      "penalty": "0.3333333",
+      "tags": [
+        "demonstração",
+        "revisar"
+      ],
+      "feedback": "Conteúdo fictício para testar o fluxo; adapte antes de aplicar.",
+      "answers": [
+        {
+          "text": "Vermelho",
+          "fraction": "33.33333",
+          "feedback": ""
+        },
+        {
+          "text": "Verde",
+          "fraction": "33.33333",
+          "feedback": ""
+        },
+        {
+          "text": "Azul",
+          "fraction": "33.33333",
+          "feedback": ""
+        },
+        {
+          "text": "Amarelo",
+          "fraction": "-100",
+          "feedback": ""
+        }
+      ],
+      "shuffle": false
+    },
+    {
+      "id": "sum-true",
+      "type": "truefalse",
+      "category": [
+        "Exemplo fictício",
+        "Lógica & informática"
+      ],
+      "name": "Soma simples",
+      "text": "A expressão 2 + 2 = 4 é verdadeira.",
+      "points": "1",
+      "penalty": "0.3333333",
+      "tags": [
+        "demonstração",
+        "revisar"
+      ],
+      "feedback": "Conteúdo fictício para testar o fluxo; adapte antes de aplicar.",
+      "answers": [
+        {
+          "text": "true",
+          "fraction": "100",
+          "feedback": "A soma é quatro."
+        },
+        {
+          "text": "false",
+          "fraction": "0",
+          "feedback": ""
+        }
+      ]
+    },
+    {
+      "id": "word-short",
+      "type": "shortanswer",
+      "category": [
+        "Exemplo fictício",
+        "Lógica & informática"
+      ],
+      "name": "Palavra acentuada",
+      "text": "Digite café. O exemplo também aceita cafe e usa um padrão parcial explícito.",
+      "points": "1",
+      "penalty": "0.3333333",
+      "tags": [
+        "demonstração",
+        "revisar"
+      ],
+      "feedback": "Conteúdo fictício para testar o fluxo; adapte antes de aplicar.",
+      "answers": [
+        {
+          "text": "café",
+          "fraction": "100",
+          "feedback": ""
+        },
+        {
+          "text": "cafe",
+          "fraction": "100",
+          "feedback": ""
+        },
+        {
+          "text": "caf*",
+          "fraction": "50",
+          "feedback": "Padrão do Moodle, com curinga."
+        }
+      ],
+      "case_sensitive": false
+    },
+    {
+      "id": "code-short",
+      "type": "shortanswer",
+      "category": [
+        "Exemplo fictício",
+        "Lógica & informática"
+      ],
+      "name": "Distinguir maiúsculas",
+      "text": "Digite o código ABC. A variante abc recebe crédito parcial.",
+      "points": "1",
+      "penalty": "0.3333333",
+      "tags": [
+        "demonstração",
+        "revisar"
+      ],
+      "feedback": "Conteúdo fictício para testar o fluxo; adapte antes de aplicar.",
+      "answers": [
+        {
+          "text": "ABC",
+          "fraction": "100",
+          "feedback": ""
+        },
+        {
+          "text": "abc",
+          "fraction": "50",
+          "feedback": ""
+        }
+      ],
+      "case_sensitive": true
+    },
+    {
+      "id": "value-number",
+      "type": "numerical",
+      "category": [
+        "Exemplo fictício",
+        "Lógica & informática"
+      ],
+      "name": "Valor com tolerância",
+      "text": "Informe 2.50. A tolerância absoluta é 0.01; 2.00 recebe metade do crédito.",
+      "points": "2",
+      "penalty": "0.3333333",
+      "tags": [
+        "demonstração",
+        "revisar"
+      ],
+      "feedback": "Conteúdo fictício para testar o fluxo; adapte antes de aplicar.",
+      "answers": [
+        {
+          "value": "2.50",
+          "tolerance": "0.01",
+          "fraction": "100",
+          "feedback": "Valor dentro da faixa."
+        },
+        {
+          "value": "2.00",
+          "tolerance": "0",
+          "fraction": "50",
+          "feedback": "Crédito parcial explícito."
+        }
+      ]
+    },
+    {
+      "id": "negative-number",
+      "type": "numerical",
+      "category": [
+        "Exemplo fictício",
+        "Números"
+      ],
+      "name": "Número negativo",
+      "text": "Quanto é -4 + 1?",
+      "points": "1",
+      "penalty": "0.3333333",
+      "tags": [
+        "demonstração",
+        "revisar"
+      ],
+      "feedback": "Conteúdo fictício para testar o fluxo; adapte antes de aplicar.",
+      "answers": [
+        {
+          "value": "-3",
+          "tolerance": "0",
+          "fraction": "100",
+          "feedback": "O resultado é negativo."
+        }
+      ]
+    },
+    {
+      "id": "shape-single",
+      "type": "single_choice",
+      "category": [
+        "Exemplo fictício",
+        "Geometria"
+      ],
+      "name": "Referência gráfica",
+      "text": "Quantos lados tem a figura?",
+      "points": "1",
+      "penalty": "0.3333333",
+      "tags": [
+        "demonstração",
+        "revisar"
+      ],
+      "feedback": "Conteúdo fictício para testar o fluxo; adapte antes de aplicar.",
+      "answers": [
+        {
+          "text": "Três",
+          "fraction": "100",
+          "feedback": "A figura é um triângulo."
+        },
+        {
+          "text": "Quatro",
+          "fraction": "0",
+          "feedback": ""
+        },
+        {
+          "text": "Cinco",
+          "fraction": "0",
+          "feedback": ""
+        }
+      ],
+      "image": {
+        "path": "images/triangulo.png",
+        "alt": "Triângulo com três lados em contorno azul sobre fundo branco."
+      }
+    }
+  ]
+}

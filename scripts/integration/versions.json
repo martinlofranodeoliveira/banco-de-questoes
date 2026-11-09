@@ -1,0 +1,7 @@
+{
+  "moodle_commit": "c0690bbc765fccacd4956452cbff3f6aacad77c5",
+  "moodle_release": "4.5.15+ (Build: 20261030)",
+  "moodle_archive_sha256": "c57b57cc18eb19944fdf2b84057859820e1f9b8f197b612be9f44b15893774d6",
+  "php_image": "moodlehq/moodle-php-apache@sha256:1db7b6ed013fcb5268095b5e28c410ba9117d38d9b6a324c100c48fcbe69745e",
+  "postgres_image": "postgres@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193"
+}

@@ -1,0 +1,25 @@
+{
+  "word-short": [
+    {"label": "accented", "answer": "café", "expected_fraction": 1},
+    {"label": "case-fold", "answer": "CAFÉ", "expected_fraction": 1},
+    {"label": "unaccented", "answer": "cafe", "expected_fraction": 1},
+    {"label": "wildcard-partial", "answer": "cafeteria", "expected_fraction": 0.5},
+    {"label": "wrong", "answer": "chá", "expected_fraction": 0}
+  ],
+  "code-short": [
+    {"label": "case-exact", "answer": "ABC", "expected_fraction": 1},
+    {"label": "case-partial", "answer": "abc", "expected_fraction": 0.5},
+    {"label": "case-wrong", "answer": "aBc", "expected_fraction": 0}
+  ],
+  "value-number": [
+    {"label": "exact", "answer": "2.5", "expected_fraction": 1},
+    {"label": "upper-tolerance-boundary", "answer": "2.51", "expected_fraction": 1},
+    {"label": "inside-tolerance", "answer": "2.509", "expected_fraction": 1},
+    {"label": "outside-tolerance", "answer": "2.511", "expected_fraction": 0},
+    {"label": "partial", "answer": "2", "expected_fraction": 0.5}
+  ],
+  "negative-number": [
+    {"label": "negative-correct", "answer": "-3", "expected_fraction": 1},
+    {"label": "positive-wrong", "answer": "3", "expected_fraction": 0}
+  ]
+}

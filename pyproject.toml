@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lofrano-banco-questoes"
+version = "1.0.0"
+description = "Valide bancos locais de questões e compile Moodle XML, cadernos de revisão e pacotes verificáveis."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [{name = "LOFRANO TECNOLOGIA"}]
+dependencies = ["Pillow==13.0.0"]
+keywords = ["moodle", "moodle-xml", "question-bank", "portugues", "education"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Education",
+]
+
+[project.urls]
+Homepage = "https://lofranotecnologia.com.br"
+Repository = "https://github.com/martinlofranodeoliveira/banco-de-questoes"
+Issues = "https://github.com/martinlofranodeoliveira/banco-de-questoes/issues"
+
+[project.scripts]
+banco-questoes = "banco_questoes.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+banco_questoes = ["sample/banco.json", "sample/images/triangulo.png"]

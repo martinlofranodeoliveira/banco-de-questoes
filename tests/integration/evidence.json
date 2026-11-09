@@ -1,0 +1,342 @@
+{
+  "status": "passed",
+  "consumer": "Moodle qformat_xml + question_bank + question_engine",
+  "runtime": {
+    "moodle_release": "4.5.15+ (Build: 20261030)",
+    "php_version": "8.3.36",
+    "database": "postgres",
+    "database_version": "17.10"
+  },
+  "question_count": 8,
+  "grading_case_count": 30,
+  "roundtrip": "Moodle XML export reimported in a second course; equal persisted snapshots",
+  "checked_fields": [
+    "idnumber",
+    "types",
+    "names",
+    "category paths",
+    "HTML plain text",
+    "points",
+    "penalty",
+    "tags",
+    "answer text/patterns",
+    "fractions",
+    "feedback",
+    "numerical tolerances",
+    "case sensitivity",
+    "shuffle",
+    "image bytes/filename/MIME/alt/reference"
+  ],
+  "grading": {
+    "logic-single": [
+      {
+        "label": "option-0",
+        "expected_fraction": 1,
+        "direct_fraction": 1,
+        "persisted_fraction": 1,
+        "state": "gradedright"
+      },
+      {
+        "label": "option-1",
+        "expected_fraction": 0,
+        "direct_fraction": 0,
+        "persisted_fraction": 0,
+        "state": "gradedwrong"
+      },
+      {
+        "label": "option-2",
+        "expected_fraction": 0,
+        "direct_fraction": 0,
+        "persisted_fraction": 0,
+        "state": "gradedwrong"
+      }
+    ],
+    "rgb-multiple": [
+      {
+        "label": "option-0",
+        "expected_fraction": 0.33333329999999994,
+        "direct_fraction": 0.3333333,
+        "persisted_fraction": 0.3333333,
+        "state": "gradedpartial"
+      },
+      {
+        "label": "option-1",
+        "expected_fraction": 0.33333329999999994,
+        "direct_fraction": 0.3333333,
+        "persisted_fraction": 0.3333333,
+        "state": "gradedpartial"
+      },
+      {
+        "label": "option-2",
+        "expected_fraction": 0.33333329999999994,
+        "direct_fraction": 0.3333333,
+        "persisted_fraction": 0.3333333,
+        "state": "gradedpartial"
+      },
+      {
+        "label": "option-3",
+        "expected_fraction": 0,
+        "direct_fraction": 0,
+        "persisted_fraction": 0,
+        "state": "gradedwrong"
+      },
+      {
+        "label": "all-positive",
+        "expected_fraction": 0.9999998999999998,
+        "direct_fraction": 0.9999998999999999,
+        "persisted_fraction": 0.9999999,
+        "state": "gradedright"
+      },
+      {
+        "label": "all-selected",
+        "expected_fraction": 0,
+        "direct_fraction": 0,
+        "persisted_fraction": 0,
+        "state": "gradedwrong"
+      },
+      {
+        "label": "only-negative",
+        "expected_fraction": 0,
+        "direct_fraction": 0,
+        "persisted_fraction": 0,
+        "state": "gradedwrong"
+      }
+    ],
+    "sum-true": [
+      {
+        "label": "option-0",
+        "expected_fraction": 1,
+        "direct_fraction": 1,
+        "persisted_fraction": 1,
+        "state": "gradedright"
+      },
+      {
+        "label": "option-1",
+        "expected_fraction": 0,
+        "direct_fraction": 0,
+        "persisted_fraction": 0,
+        "state": "gradedwrong"
+      }
+    ],
+    "word-short": [
+      {
+        "label": "accented",
+        "expected_fraction": 1,
+        "direct_fraction": 1,
+        "persisted_fraction": 1,
+        "state": "gradedright"
+      },
+      {
+        "label": "case-fold",
+        "expected_fraction": 1,
+        "direct_fraction": 1,
+        "persisted_fraction": 1,
+        "state": "gradedright"
+      },
+      {
+        "label": "unaccented",
+        "expected_fraction": 1,
+        "direct_fraction": 1,
+        "persisted_fraction": 1,
+        "state": "gradedright"
+      },
+      {
+        "label": "wildcard-partial",
+        "expected_fraction": 0.5,
+        "direct_fraction": 0.5,
+        "persisted_fraction": 0.5,
+        "state": "gradedpartial"
+      },
+      {
+        "label": "wrong",
+        "expected_fraction": 0,
+        "direct_fraction": 0,
+        "persisted_fraction": 0,
+        "state": "gradedwrong"
+      }
+    ],
+    "code-short": [
+      {
+        "label": "case-exact",
+        "expected_fraction": 1,
+        "direct_fraction": 1,
+        "persisted_fraction": 1,
+        "state": "gradedright"
+      },
+      {
+        "label": "case-partial",
+        "expected_fraction": 0.5,
+        "direct_fraction": 0.5,
+        "persisted_fraction": 0.5,
+        "state": "gradedpartial"
+      },
+      {
+        "label": "case-wrong",
+        "expected_fraction": 0,
+        "direct_fraction": 0,
+        "persisted_fraction": 0,
+        "state": "gradedwrong"
+      }
+    ],
+    "value-number": [
+      {
+        "label": "exact",
+        "expected_fraction": 1,
+        "direct_fraction": 1,
+        "persisted_fraction": 1,
+        "state": "gradedright"
+      },
+      {
+        "label": "upper-tolerance-boundary",
+        "expected_fraction": 1,
+        "direct_fraction": 1,
+        "persisted_fraction": 1,
+        "state": "gradedright"
+      },
+      {
+        "label": "inside-tolerance",
+        "expected_fraction": 1,
+        "direct_fraction": 1,
+        "persisted_fraction": 1,
+        "state": "gradedright"
+      },
+      {
+        "label": "outside-tolerance",
+        "expected_fraction": 0,
+        "direct_fraction": 0,
+        "persisted_fraction": 0,
+        "state": "gradedwrong"
+      },
+      {
+        "label": "partial",
+        "expected_fraction": 0.5,
+        "direct_fraction": 0.5,
+        "persisted_fraction": 0.5,
+        "state": "gradedpartial"
+      }
+    ],
+    "negative-number": [
+      {
+        "label": "negative-correct",
+        "expected_fraction": 1,
+        "direct_fraction": 1,
+        "persisted_fraction": 1,
+        "state": "gradedright"
+      },
+      {
+        "label": "positive-wrong",
+        "expected_fraction": 0,
+        "direct_fraction": 0,
+        "persisted_fraction": 0,
+        "state": "gradedwrong"
+      }
+    ],
+    "shape-single": [
+      {
+        "label": "option-0",
+        "expected_fraction": 1,
+        "direct_fraction": 1,
+        "persisted_fraction": 1,
+        "state": "gradedright"
+      },
+      {
+        "label": "option-1",
+        "expected_fraction": 0,
+        "direct_fraction": 0,
+        "persisted_fraction": 0,
+        "state": "gradedwrong"
+      },
+      {
+        "label": "option-2",
+        "expected_fraction": 0,
+        "direct_fraction": 0,
+        "persisted_fraction": 0,
+        "state": "gradedwrong"
+      }
+    ]
+  },
+  "fraction_comparison_absolute_tolerance": 1e-06,
+  "fraction_table_options_verified": 41,
+  "independent_consumer_normalization_probe": {
+    "name_outer_spaces_removed": true,
+    "shortanswer_outer_spaces_removed": true,
+    "penalty_input": 0.334,
+    "penalty_persisted": 0.3333333,
+    "normalized_answer_engine_fraction": 1,
+    "tags_input": [
+      "<>",
+      "A  B",
+      "A B",
+      "Tag",
+      "tag"
+    ],
+    "tags_canonical_persisted": [
+      "a b",
+      "tag"
+    ],
+    "tags_raw_persisted": [
+      "A B",
+      "tag"
+    ],
+    "empty_cleaned_tag_discarded": true,
+    "whitespace_collision_merged": true,
+    "case_collision_merged": true
+  },
+  "independent_control_character_contract_probe": {
+    "consumer": "Moodle official core_xml_parser; no question import for legacy counterexamples",
+    "contract": "shortanswer rejects CR including CRLF; LF and TAB remain accepted",
+    "patterns": {
+      "CR": {
+        "source_hex": "41420d4344",
+        "standard_xml_decoded_hex": "41420d4344",
+        "validation": "rejected",
+        "diagnostics": [
+          "shortanswer.carriage_return"
+        ],
+        "xml_from_unvalidated_legacy_bank": true,
+        "moodle_parser_hex": "41424344"
+      },
+      "LF": {
+        "source_hex": "41420a4344",
+        "standard_xml_decoded_hex": "41420a4344",
+        "validation": "accepted",
+        "diagnostics": [],
+        "xml_from_unvalidated_legacy_bank": false,
+        "moodle_parser_hex": "41420a4344"
+      },
+      "TAB": {
+        "source_hex": "4142094344",
+        "standard_xml_decoded_hex": "4142094344",
+        "validation": "accepted",
+        "diagnostics": [],
+        "xml_from_unvalidated_legacy_bank": false,
+        "moodle_parser_hex": "4142094344"
+      },
+      "CRLF": {
+        "source_hex": "41420d0a4344",
+        "standard_xml_decoded_hex": "41420d0a4344",
+        "validation": "rejected",
+        "diagnostics": [
+          "shortanswer.carriage_return"
+        ],
+        "xml_from_unvalidated_legacy_bank": true,
+        "moodle_parser_hex": "41420a4344"
+      }
+    }
+  },
+  "versions": {
+    "moodle_commit": "c0690bbc765fccacd4956452cbff3f6aacad77c5",
+    "moodle_release": "4.5.15+ (Build: 20261030)",
+    "moodle_archive_sha256": "c57b57cc18eb19944fdf2b84057859820e1f9b8f197b612be9f44b15893774d6",
+    "php_image": "moodlehq/moodle-php-apache@sha256:1db7b6ed013fcb5268095b5e28c410ba9117d38d9b6a324c100c48fcbe69745e",
+    "postgres_image": "postgres@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193"
+  },
+  "questions_xml_sha256": "052e438c99c06f2a673f176e81575b93821524eb6e03de1166f6b5f1c0466e72",
+  "resource_policy": {
+    "ports_published": false,
+    "network_internal": true,
+    "max_memory_mib_total": 2048,
+    "max_cpus_total": 2
+  },
+  "cleanup_verified": true
+}
