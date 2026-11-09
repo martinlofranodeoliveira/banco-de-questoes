@@ -40,6 +40,23 @@ def _identity(info: os.stat_result) -> tuple[int, ...]:
     return (info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
 
 
+def _path_matches_descriptor(path_info: os.stat_result, descriptor_info: os.stat_result) -> bool:
+    """Compare fields with compatible meanings across path and fd APIs.
+
+    Windows Python 3.14 may report creation time through lstat's ctime and
+    change time through fstat's ctime for the same file:
+    https://github.com/python/cpython/issues/157671
+    Complete identities, including ctime, are still checked before/after
+    reading through each individual API below.
+    """
+    return (
+        os.path.samestat(path_info, descriptor_info)
+        and stat.S_IFMT(path_info.st_mode) == stat.S_IFMT(descriptor_info.st_mode)
+        and path_info.st_size == descriptor_info.st_size
+        and path_info.st_mtime_ns == descriptor_info.st_mtime_ns
+    )
+
+
 def _read_checked_fallback(parts: list[str], base_dir: Path) -> bytes:
     """Portable checks; not a sandbox against hostile concurrent FS changes.
 
@@ -64,7 +81,7 @@ def _read_checked_fallback(parts: list[str], base_dir: Path) -> bytes:
         flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NONBLOCK", 0)
         with os.fdopen(os.open(current, flags), "rb") as stream:
             opened = os.fstat(stream.fileno())
-            if not stat.S_ISREG(opened.st_mode) or _identity(opened) != snapshots[-1][1]:
+            if not stat.S_ISREG(opened.st_mode) or not _path_matches_descriptor(info, opened):
                 raise MediaError("image.changed", "O arquivo de mídia mudou durante a leitura.")
             if opened.st_size > MAX_SOURCE_BYTES:
                 raise MediaError("image.source_size", "A mídia excede o limite de 8 MiB.")

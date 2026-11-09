@@ -6,7 +6,9 @@ import json
 import os
 from pathlib import Path
 import random
+import stat
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -162,6 +164,73 @@ class MediaTests(unittest.TestCase):
             return
         with self.assertRaises(MediaError):
             _read_checked_fallback(["link.png"], self.base)
+
+    @staticmethod
+    def changed_stat(info, **changes):
+        fields = {name: getattr(info, name) for name in dir(info) if name.startswith("st_")}
+        fields.update(changes)
+        return SimpleNamespace(**fields)
+
+    def test_portable_fallback_accepts_api_ctime_difference_with_real_png(self):
+        self.image()
+        real_fstat = os.fstat
+
+        def descriptor_stat(fd):
+            info = real_fstat(fd)
+            return self.changed_stat(info, st_ctime_ns=info.st_ctime_ns + 1_000_000_000)
+
+        # Model the Windows 3.14 discrepancy by changing only fstat's ctime,
+        # consistently across its before/after calls. Read/decode actual PNG
+        # bytes, rather than mocking the filesystem reader or Pillow codecs.
+        with patch("banco_questoes.media.os.supports_dir_fd", set()), patch("banco_questoes.media.os.fstat", side_effect=descriptor_stat) as probe:
+            asset = load_image("image.png", "portátil", base_dir=self.base)
+        self.assertGreaterEqual(probe.call_count, 2)
+        self.assertEqual((asset.width, asset.height), (64, 32))
+        with Image.open(BytesIO(asset.data)) as normalized:
+            normalized.load()
+            self.assertEqual(normalized.getpixel((0, 0)), (255, 0, 0))
+
+    def test_portable_fallback_rejects_path_descriptor_identity_or_version_difference(self):
+        self.image()
+        real_fstat = os.fstat
+        for field in ("st_ino", "st_dev", "st_size", "st_mtime_ns", "st_mode"):
+            with self.subTest(field=field):
+                def descriptor_stat(fd):
+                    info = real_fstat(fd)
+                    altered = stat.S_IFDIR | stat.S_IMODE(info.st_mode) if field == "st_mode" else getattr(info, field) + 1
+                    return self.changed_stat(info, **{field: altered})
+
+                with patch("banco_questoes.media.os.supports_dir_fd", set()), patch("banco_questoes.media.os.fstat", side_effect=descriptor_stat):
+                    self.assertMediaError("image.png", "image.changed")
+
+    def test_portable_fallback_still_rejects_ctime_change_within_each_api(self):
+        image = self.image()
+        real_fstat = os.fstat
+        real_lstat = Path.lstat
+        calls = 0
+
+        def descriptor_stat(fd):
+            nonlocal calls
+            calls += 1
+            info = real_fstat(fd)
+            return self.changed_stat(info, st_ctime_ns=info.st_ctime_ns + (1 if calls > 1 else 0))
+
+        with patch("banco_questoes.media.os.supports_dir_fd", set()), patch("banco_questoes.media.os.fstat", side_effect=descriptor_stat):
+            self.assertMediaError("image.png", "image.changed")
+
+        path_calls = 0
+
+        def path_stat(path, *args, **kwargs):
+            nonlocal path_calls
+            info = real_lstat(path, *args, **kwargs)
+            if path == image:
+                path_calls += 1
+                if path_calls > 1:
+                    return self.changed_stat(info, st_ctime_ns=info.st_ctime_ns + 1)
+            return info
+
+        with patch("banco_questoes.media.os.supports_dir_fd", set()), patch.object(Path, "lstat", path_stat):
+            self.assertMediaError("image.png", "image.changed")
 
     def test_nested_safe_path_and_bank_asset_integration(self):
         folder = self.base / "images"
