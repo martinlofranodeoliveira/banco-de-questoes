@@ -2,6 +2,8 @@
 
 Mantenha questões em arquivos versionáveis, valide o banco e gere um **Moodle XML com imagens e gabaritos**, acompanhado por cadernos de revisão e um manifesto de hashes. Ferramenta local da [LOFRANO TECNOLOGIA](https://lofranotecnologia.com.br), em Python, com documentação em português e licença MIT.
 
+[Conheça o projeto do banco de questões para Moodle na LOFRANO Tecnologia](https://lofranotecnologia.com.br/projetos/banco-de-questoes/)
+
 O compilador representa múltipla escolha simples e múltipla, verdadeiro/falso, resposta curta e resposta numérica. Não cria enunciados, não avalia sua qualidade pedagógica e não administra cursos. Moodle XML é um formato específico do Moodle; não é QTI.
 
 ## Começar
